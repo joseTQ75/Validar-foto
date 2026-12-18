@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validación de Foto — Carné Universitario</title>
+<link rel="icon" type="image/png" href="LOGO%20UAndina.png">
+<link rel="apple-touch-icon" href="LOGO%20UAndina.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= BARRA LATERAL ================= -->
+  <aside class="lateral">
+    <div class="marca">
+      <img class="marca-logo" src="LOGO UAndina.png" alt="Logo UAC">
+      <div>
+        <strong>Universidad Andina</strong>
+        <span>del Cusco</span>
+      </div>
+    </div>
+
+    <p class="lateral-titulo">Flujo de validación</p>
+    <nav class="navegacion">
+      <a href="#carga" class="nav-item" id="nav1"><span class="nav-num">1</span><span class="nav-txt"><strong>Carga tu foto</strong><small>Código y archivo</small></span></a>
+      <a href="#resultado" class="nav-item" id="nav2"><span class="nav-num">2</span><span class="nav-txt"><strong>Valida y convierte</strong><small>Revisión SUNEDU</small></span></a>
+      <a href="#verificacion" class="nav-item" id="nav3"><span class="nav-num">3</span><span class="nav-txt"><strong>Verificación visual</strong><small>4 puntos obligatorios</small></span></a>
+      <a href="#resultado" class="nav-item" id="nav4"><span class="nav-num">4</span><span class="nav-txt"><strong>Descarga y envía</strong><small>JPG 240×288 listo</small></span></a>
+    </nav>
+
+    <div class="privacidad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <strong>100 % privado</strong>
+        <span>El análisis ocurre en tu navegador. Ninguna imagen se envía a internet.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= CONTENIDO ================= -->
+  <div class="contenido">
+
+    <header class="cabecera">
+      <div>
+        <p class="miga">Carné universitario <span>/</span> Fotografía</p>
+        <h1>Validación de fotografía</h1>
+        <p class="cabecera-sub">Requisitos SUNEDU · Verifica tu foto antes de enviarla por correo</p>
+      </div>
+      <div class="chip-estado" id="chipEstado" data-estado="vacio">
+        <span class="chip-punto"></span><span id="chipTexto">Esperando foto</span>
+      </div>
+    </header>
+
+    <!-- ---------- KPIs ---------- -->
+    <section class="kpis" aria-label="Indicadores">
+      <article class="kpi kpi-anillo">
+        <div class="anillo-caja">
+          <svg class="anillo" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="anillo-fondo" cx="60" cy="60" r="50"/>
+            <circle class="anillo-valor" id="anillo" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="anillo-centro">
+            <span class="kpi-valor" id="kpiScore">0<small>/11</small></span>
+          </div>
+        </div>
+        <div class="kpi-pie">
+          <span class="kpi-etiqueta">Requisitos cumplidos</span>
+          <span class="kpi-sub" id="kpiScoreSub">Sube una foto para empezar</span>
+        </div>
+      </article>
+
+      <article class="kpi" id="kpiDimCard" data-estado="neutro">
+        <span class="kpi-etiqueta">Dimensión</span>
+        <span class="kpi-valor" id="kpiDim">—</span>
+        <span class="kpi-sub">Objetivo 240 × 288 px</span>
+        <span class="kpi-insignia" id="kpiDimBadge">Sin datos</span>
+      </article>
+
+      <article class="kpi" id="kpiPesoCard" data-estado="neutro">
+        <span class="kpi-etiqueta">Peso del JPG</span>
+        <span class="kpi-valor" id="kpiPeso">—</span>
+        <div class="medidor"><div class="medidor-barra" id="kpiPesoBarra"></div></div>
+        <span class="kpi-sub">Límite 50 kb</span>
+      </article>
+
+      <article class="kpi" id="kpiFondoCard" data-estado="neutro">
+        <span class="kpi-etiqueta">Fondo blanco</span>
+        <span class="kpi-valor" id="kpiFondo">—</span>
+        <div class="medidor"><div class="medidor-barra" id="kpiFondoBarra"></div><span class="medidor-umbral" style="left:70%"></span></div>
+        <span class="kpi-sub">Mínimo 70 % de la zona de fondo</span>
+      </article>
+
+      <article class="kpi" id="kpiDpiCard" data-estado="neutro">
+        <span class="kpi-etiqueta">Resolución</span>
+        <span class="kpi-valor" id="kpiDpi">—</span>
+        <span class="kpi-sub" id="kpiDpiSub">Mínimo 300 dpi</span>
+        <span class="kpi-insignia" id="kpiDpiBadge">Sin datos</span>
+      </article>
+    </section>
+
+    <!-- ---------- Carga + vistas ---------- -->
+    <section class="rejilla rejilla-carga">
+
+      <article class="tarjeta" id="carga">
+        <div class="tarjeta-cab">
+          <div>
+            <h2>Datos y carga de foto</h2>
+            <p class="subtitulo">Al subirla se convierte a JPG sin cambiar la imagen.</p>
+          </div>
+          <span class="etiqueta-paso">Paso 1</span>
+        </div>
+
+        <label for="codigo">Código de estudiante</label>
+        <div class="campo-codigo">
+          <input type="text" id="codigo" placeholder="Ej. 012345678A" autocomplete="off" maxlength="10" spellcheck="false">
+          <span class="codigo-estado" id="codigoEstado" aria-live="polite"></span>
+        </div>
+        <p class="ayuda">9 dígitos más una letra. El archivo descargado usará este nombre.</p>
+
+        <label for="archivo">Fotografía</label>
+        <label class="zona-carga" id="zonaCarga" for="archivo">
+          <input type="file" id="archivo" accept="image/*">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="zona-titulo" id="zonaTitulo">Arrastra tu foto aquí o <u>haz clic para elegirla</u></span>
+          <span class="zona-sub">JPG, PNG, WEBP, BMP o GIF</span>
+        </label>
+
+        <div class="acciones">
+          <button id="btnValidar" disabled>Validar foto</button>
+          <button id="btnConvertir" class="convertir" style="display:none">Convertir a foto válida automáticamente</button>
+        </div>
+        <div id="notaConversion"></div>
+
+        <details class="info-conversion">
+          <summary>¿Qué hace la conversión automática?</summary>
+          <p>Si la foto no cumple el tamaño (240×288), el peso (&lt;50 kb), los dpi (300)
+          o el fondo blanco, la adapta: recorte centrado, redimensión exacta,
+          blanqueo del fondo <strong>solo si la pared está vacía</strong> (sin tocar a la
+          persona), JPG con 300 dpi y calidad ajustada al peso permitido. Si el fondo trae
+          objetos u otras personas, la rechaza y debes repetir la foto.</p>
+        </details>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cab">
+          <div>
+            <h2>Vista previa</h2>
+            <p class="subtitulo">Compara la foto original con el JPG que se entregará</p>
+          </div>
+        </div>
+        <div class="vistas">
+          <figure>
+            <h3>Original</h3>
+            <div class="marco">
+              <img id="vistaOriginal" alt="Vista previa original">
+              <div class="marco-vacio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Sin imagen</span></div>
+            </div>
+            <figcaption id="infoOriginal">Sin imagen cargada</figcaption>
+          </figure>
+          <figure class="figura-salida">
+            <h3>JPG entregable</h3>
+            <div class="marco">
+              <img id="vistaJpg" alt="Vista previa JPG convertido">
+              <div class="marco-vacio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>240 × 288</span></div>
+            </div>
+            <figcaption id="infoJpg">Aquí verás la versión JPG convertida</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- Resultado ---------- -->
+    <section class="tarjeta" id="resultado">
+      <div class="tarjeta-cab">
+        <div>
+          <h2>Resultado de la validación</h2>
+          <p class="subtitulo">Cada requisito SUNEDU con su detalle</p>
+        </div>
+        <div class="resumen" id="resumen">
+          <span class="pildora pasa"><b id="cntPasa">0</b> pasan</span>
+          <span class="pildora falla"><b id="cntFalla">0</b> fallan</span>
+          <span class="pildora manual"><b id="cntManual">0</b> por revisar</span>
+        </div>
+      </div>
+      <div class="progreso"><div class="progreso-pasa" id="progPasa"></div><div class="progreso-manual" id="progManual"></div><div class="progreso-falla" id="progFalla"></div></div>
+
+      <div class="tabla-envoltura">
+        <table>
+          <thead><tr><th>Requisito</th><th>Resultado</th><th>Detalle</th></tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
+        <div class="tabla-vacia visible" id="tablaVacia">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Ingresa tu código, sube la foto y pulsa <strong>Validar foto</strong>.</span>
+        </div>
+      </div>
+
+      <div id="veredicto"></div>
+      <div id="zonaDescarga" style="display:none">
+        <button id="btnDescargar" class="secundario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-4.5-4.5M12 16l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Descargar foto JPG válida
+        </button>
+        <p class="ayuda">Se descargará como <strong id="nombreFinal">CODIGO.jpg</strong>, listo para adjuntarlo al correo de actualización de fotografía.</p>
+      </div>
+    </section>
+
+    <!-- ---------- Verificación + requisitos ---------- -->
+    <section class="rejilla rejilla-final">
+      <article class="tarjeta" id="verificacion">
+        <div class="tarjeta-cab">
+          <div>
+            <h2>Verificación visual obligatoria</h2>
+            <p class="subtitulo">Vienen marcados por defecto. Desmarca alguno solo si tu foto no lo cumple.</p>
+          </div>
+          <span class="etiqueta-paso">Paso 3</span>
+        </div>
+        <div class="check"><input type="checkbox" id="c1" checked> <label for="c1">Foto de frente, solo el rostro, sin gorra.</label></div>
+        <div class="check"><input type="checkbox" id="c2" checked> <label for="c2">Sin gafas ni lentes de color oscuro (salvo invidentes).</label></div>
+        <div class="check"><input type="checkbox" id="c3" checked> <label for="c3">Sin sellos ni enmendaduras.</label></div>
+        <div class="check"><input type="checkbox" id="c4" checked> <label for="c4">No es una imagen escaneada ni una foto tomada a otra foto.</label></div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cab">
+          <div>
+            <h2>Requisitos SUNEDU</h2>
+            <p class="subtitulo">Referencia para el carné universitario</p>
+          </div>
+        </div>
+        <ul class="requisitos">
+          <li>Formato <strong>.jpg</strong></li>
+          <li>Nombre = <strong>código de estudiante</strong></li>
+          <li>De frente, a color, <strong>fondo blanco</strong></li>
+          <li><strong>Sin gorra</strong> ni <strong>gafas oscuras</strong></li>
+          <li>Color de <strong>24 bits</strong> mínimo</li>
+          <li><strong>240 × 288</strong> píxeles</li>
+          <li>Mínimo <strong>300 dpi</strong></li>
+          <li><strong>Sin sellos</strong> ni enmendaduras</li>
+          <li>Peso <strong>menor a 50 kb</strong></li>
+          <li><strong>No</strong> escaneos ni foto de otra foto</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="pie">
+      Validador de fotografía para carné universitario · Universidad Andina del Cusco
+    </footer>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
